@@ -166,24 +166,53 @@
     sel.value = S.years.indexOf(Number(prev)) >= 0 ? prev : String(cur);
   }
 
+  /* ---------- Busca ---------- */
+  function norm(t) {
+    return String(t == null ? '' : t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function digits(t) { return String(t == null ? '' : t).replace(/\D/g, ''); }
+  function searchQuery() { return el('mlSearch') ? el('mlSearch').value.trim() : ''; }
+  /* nota bate com a busca: por nº da NF (ignora pontos, traços e zeros à esquerda) ou por fornecedor */
+  function noteMatches(n, q) {
+    var nq = norm(q);
+    if (!nq) return true;
+    if (norm(n.nf).indexOf(nq) >= 0 || norm(n.fornecedor).indexOf(nq) >= 0) return true;
+    var dq = digits(q);
+    if (dq && dq.length === nq.replace(/[\s.\-\/]/g, '').length) {
+      var dn = digits(n.nf);
+      if (dn.indexOf(dq) >= 0) return true;
+      if (dn.replace(/^0+/, '') && dn.replace(/^0+/, '').indexOf(dq.replace(/^0+/, '')) >= 0 && dq.replace(/^0+/, '')) return true;
+    }
+    return false;
+  }
+  function maloteNameMatches(m, q) {
+    var nq = norm(q);
+    return !!nq && norm(m.nome).indexOf(nq) >= 0;
+  }
+
+  /* Com texto na busca, procura em TODOS os anos, meses e semanas (os filtros de período só valem sem busca). */
   function filtered() {
     var y = Number(el('mlYear').value), m = el('mlMonth').value, w = el('mlWeek').value,
-      q = el('mlSearch').value.trim().toLowerCase();
+      q = searchQuery();
     return S.malotes.filter(function (x) {
+      if (q) {
+        return maloteNameMatches(x, q) || notesOf(x.id).some(function (n) { return noteMatches(n, q); });
+      }
       if (x.ano !== y) return false;
       if (m !== 'all' && x.mes !== Number(m)) return false;
       if (w !== 'all' && x.semana !== Number(w)) return false;
-      if (q) {
-        var hit = (x.nome || '').toLowerCase().indexOf(q) >= 0 ||
-          notesOf(x.id).some(function (n) { return (n.nf + ' ' + n.fornecedor).toLowerCase().indexOf(q) >= 0; });
-        if (!hit) return false;
-      }
       return true;
     }).sort(function (a, b) {
-      return (b.mes - a.mes) || (a.semana - b.semana) ||
+      return (b.ano - a.ano) || (b.mes - a.mes) || (a.semana - b.semana) ||
         String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR', { numeric: true }) ||
         String(a.created_at || '').localeCompare(String(b.created_at || ''));
     });
+  }
+
+  function visibleNotes(m) {
+    var ns = notesOf(m.id), q = searchQuery();
+    if (!q || maloteNameMatches(m, q)) return ns;
+    return ns.filter(function (n) { return noteMatches(n, q); });
   }
 
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
@@ -197,25 +226,30 @@
   }
 
   function maloteClosed(id) {
+    if (searchQuery()) return false;
     if (S.mcollapsed[id] !== undefined) return S.mcollapsed[id];
-    return !el('mlSearch').value.trim();
+    return true;
   }
 
   function groupRows(m, ns) {
+    var q = searchQuery(), allNs = notesOf(m.id), hits = {};
+    if (q) {
+            ns.forEach(function (n) { if (noteMatches(n, q)) hits[n.id] = 1; });
+    }
     var title = m.nome ? esc(m.nome) : 'Malote da ' + m.semana + 'ª semana';
     var sub = dueRange(ns), closed = maloteClosed(m.id);
     var head = '<div class="ml-mcard-head"><div class="ml-group-line">' +
       '<button type="button" class="ml-malote-toggle" data-ml-mtoggle="' + esc(m.id) + '" aria-expanded="' + (closed ? 'false' : 'true') + '">' +
       '<span class="ml-chevron" aria-hidden="true">▾</span>' +
       '<span class="ml-group-name">' + title + '</span>' +
-      '<span class="ml-badge">' + plural(ns.length, 'nota', 'notas') + '</span>' +
+      '<span class="ml-badge">' + plural(ns.length, 'nota', 'notas') + (q && ns.length !== allNs.length ? ' de ' + allNs.length : '') + '</span>' +
       (sub ? '<span class="ml-group-sub">' + esc(sub) + '</span>' : '') +
       '</button>' +
       '<span class="malote-actions">' +
       '<button type="button" class="action-btn" title="Editar malote" data-ml-edit="' + esc(m.id) + '">✎</button>' +
       '<button type="button" class="action-btn" title="Excluir malote" data-ml-del="' + esc(m.id) + '">×</button></span></div></div>';
     var rows = ns.length ? ns.map(function (n) {
-      return '<tr class="ml-note-row"><td class="td-main">' + esc(n.nf) + '</td><td class="ml-sup-cell" title="' + esc(n.fornecedor) + '">' + esc(n.fornecedor) + '</td><td>' +
+      return '<tr class="ml-note-row' + (hits[n.id] ? ' is-hit' : '') + '"><td class="td-main">' + esc(n.nf) + '</td><td class="ml-sup-cell" title="' + esc(n.fornecedor) + '">' + esc(n.fornecedor) + '</td><td>' +
         dateFmt(n.data_compra) + '</td><td>' + dateFmt(n.data_vencimento) + '</td><td class="ml-td-actions">' +
         '<button type="button" class="action-btn" title="Editar nota" data-ml-edit-nota="' + esc(m.id) + '|' + esc(n.id) + '">✎</button>' +
         '<button type="button" class="action-btn" title="Excluir nota" data-ml-del-nota="' + esc(n.id) + '">×</button></td></tr>';
@@ -233,7 +267,7 @@
       if (!g) { g = byMonth[key] = { key: key, ano: m.ano, mes: m.mes, weeks: [], byWeek: {}, malotes: 0, notas: 0 }; months.push(g); }
       var w = g.byWeek[m.semana];
       if (!w) { w = g.byWeek[m.semana] = { semana: m.semana, items: [], notas: 0 }; g.weeks.push(w); }
-      var ns = notesOf(m.id);
+      var ns = visibleNotes(m);
       w.items.push({ m: m, ns: ns }); w.notas += ns.length;
       g.malotes++; g.notas += ns.length;
     });
@@ -242,7 +276,7 @@
   }
 
   function monthHtml(g) {
-    var closed = !!S.collapsed[g.key];
+    var closed = searchQuery() ? false : !!S.collapsed[g.key];
     var weeks = g.weeks.map(function (w) {
       var range = weekRange(g.ano, g.mes, w.semana);
       return '<div class="ml-week"><div class="ml-week-head"><h3>' + w.semana + 'ª semana</h3>' +
@@ -264,7 +298,7 @@
     var list = filtered(), months = groupList(list), total = 0;
     var compact = !el('mlSearch').value.trim() && el('mlMonth').value === 'all';
     months.forEach(function (g, i) { if (S.collapsed[g.key] === undefined) S.collapsed[g.key] = compact && i > 0; });
-    list.forEach(function (m) { total += notesOf(m.id).length; });
+    list.forEach(function (m) { total += visibleNotes(m).length; });
     el('malotesList').innerHTML = months.map(monthHtml).join('') ||
       '<div class="panel ml-empty">Nenhum malote encontrado. Clique em “Novo malote” para cadastrar.</div>';
     el('mlCount').textContent = plural(list.length, 'malote', 'malotes') + ' • ' + plural(total, 'nota', 'notas');

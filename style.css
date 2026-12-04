@@ -530,3 +530,5 @@ button,.nav-item,.brand,.hub-card,.breadcrumb,.metric-card,.hub-top{-webkit-user
   .rot-calgrid,.rot-calhead{gap:4px}
 }
 .rot-cols{align-items:start}
+
+.ml-note-row.is-hit td{background:var(--accent-soft)}

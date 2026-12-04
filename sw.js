@@ -1,7 +1,7 @@
 /* Service worker — Orçamento de Bebidas
  * Para publicar uma versão nova do app, aumente o número em CACHE_NAME (v2 -> v3). */
 const CACHE_PREFIX = 'orcamento-bebidas-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v20';
+const CACHE_NAME = CACHE_PREFIX + 'v21';
 
 const APP_SHELL = [
   './', './index.html', './style.css', './tema.js', './datepicker.js', './script.js', './malote.js', './nota-recusa.js', './rotina.js', './modulos.js', './logo-pdf.js', './logo-ilha.png',
