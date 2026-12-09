@@ -63,22 +63,24 @@
           var u = await db.from('orc_malotes').update(head).eq('id', id);
           if (u.error) throw u.error;
         }
-        if (removed.length) {
-          var d = await db.from('orc_malote_notas').delete().in('id', removed);
-          if (d.error) throw d.error;
-        }
+        /* Operações independentes entre si: rodam todas ao mesmo tempo (antes eram uma por vez, nota por nota). */
+        var jobs = [];
+        if (removed.length) jobs.push(db.from('orc_malote_notas').delete().in('id', removed));
         var fresh = rows.filter(function (r) { return !r.id; }).map(function (r) {
           return Object.assign({ user_id: owner, malote_id: mid }, fields(r));
         });
-        if (fresh.length) {
-          var i = await db.from('orc_malote_notas').insert(fresh);
-          if (i.error) throw i.error;
-        }
-        var olds = rows.filter(function (r) { return r.id; });
-        for (var k = 0; k < olds.length; k++) {
-          var up = await db.from('orc_malote_notas').update(fields(olds[k])).eq('id', olds[k].id);
-          if (up.error) throw up.error;
-        }
+        if (fresh.length) jobs.push(db.from('orc_malote_notas').insert(fresh));
+        /* só atualiza as notas que realmente mudaram */
+        var before = {};
+        S.notas.forEach(function (n) { before[n.id] = n; });
+        rows.filter(function (r) { return r.id; }).forEach(function (r) {
+          var o = before[r.id], f = fields(r);
+          var same = o && o.nf === f.nf && o.fornecedor === f.fornecedor &&
+                     String(o.data_compra) === String(f.data_compra) && String(o.data_vencimento) === String(f.data_vencimento);
+          if (!same) jobs.push(db.from('orc_malote_notas').update(f).eq('id', r.id));
+        });
+        var results = await Promise.all(jobs);
+        for (var k = 0; k < results.length; k++) { if (results[k].error) throw results[k].error; }
       } catch (e) {
         /* se o malote novo foi criado mas as notas falharam, não deixa um malote vazio para trás */
         if (created) { try { await db.from('orc_malotes').delete().eq('id', mid); } catch (x) {} }
@@ -128,8 +130,8 @@
 
   async function load() {
     try {
-      var a = await db.from('orc_malotes').select('*');
-      var b = await db.from('orc_malote_notas').select('*');
+      var both = await Promise.all([db.from('orc_malotes').select('*'), db.from('orc_malote_notas').select('*')]);
+      var a = both[0], b = both[1];
       if (a.error) throw a.error;
       if (b.error) throw b.error;
       S.local = false; S.malotes = a.data || []; S.notas = b.data || [];
