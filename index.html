@@ -217,9 +217,10 @@
 <script>
 /* Aviso caso o sistema não carregue (nunca deixa a tela em branco) */
 setTimeout(function(){
-  var a=document.getElementById('authView'),p=document.getElementById('appView');
-  if(!a.classList.contains('hidden')||!p.classList.contains('hidden'))return;
+  var ids=['authView','appView','hubView'];
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&!el.classList.contains('hidden'))return;}
   var m=document.getElementById('bootMsg');
+  if(!m)return;
   m.textContent=(typeof supabase==='undefined')
     ? 'Não foi possível carregar o banco de dados. Verifique a internet ou desative bloqueadores de anúncio e recarregue (Ctrl+F5).'
     : 'Arquivos desatualizados. Confirme que o script.js novo foi enviado ao GitHub e recarregue com Ctrl+F5.';
