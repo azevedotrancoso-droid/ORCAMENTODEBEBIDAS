@@ -532,3 +532,6 @@ button,.nav-item,.brand,.hub-card,.breadcrumb,.metric-card,.hub-top{-webkit-user
 .rot-cols{align-items:start}
 
 .ml-note-row.is-hit td{background:var(--accent-soft)}
+
+/* Gráfico único: Suco de laranja e Gelo */
+.juice-ice-panel{margin-bottom:20px}.juice-ice-panel .panel-heading{flex-wrap:wrap}.ji-totals{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}.ji-total{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.ji-total b{color:var(--text-strong);font:800 12px Manrope}

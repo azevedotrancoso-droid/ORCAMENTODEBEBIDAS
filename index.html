@@ -16,33 +16,19 @@
   <meta name="application-name" content="Orçamento de Bebidas">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=25">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="style.css?v=26">
+  <script src="chart.umd.js"></script>
+  <script src="local-db.js"></script>
 </head>
 <body>
 <p id="bootMsg" class="boot-msg hidden"></p>
-<div id="authView" class="auth-view hidden">
-  <button type="button" class="theme-toggle js-theme-toggle" aria-label="Ativar tema escuro" title="Alternar tema"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
-  <form class="auth-card" id="authForm">
-    <div class="brand-mark logo"><img class="logo-img" src="logo-ilha.png" alt="ilhu" width="64" height="40"></div>
-    <h1>Orçamento de Bebidas</h1>
-    <p class="auth-sub" id="authSub">Entre para acessar seus lançamentos.</p>
-    <label>E-mail<input type="email" id="authEmail" autocomplete="email" required></label>
-    <label>Senha<input type="password" id="authPass" minlength="6" autocomplete="current-password" required></label>
-    <button class="btn btn-primary" type="submit" id="authSubmit">Entrar</button>
-    <button class="auth-link" type="button" id="authToggle">Não tem conta? Criar conta</button>
-    <p class="auth-msg" id="authMsg"></p>
-  </form>
-</div>
 <div class="hub-view hidden" id="hubView">
   <header class="hub-top">
     <div class="hub-brand"><img class="logo-img" src="logo-ilha.png" alt="ilhu" width="64" height="40"><span class="hub-sep" aria-hidden="true"></span><div><strong>Grupo ilha</strong><small>Escolha o módulo de trabalho</small></div></div>
     <div class="hub-user"><button type="button" class="hub-install" id="installHub" hidden>Instalar app</button><div class="hub-who"><b id="hubName"></b><small id="hubEmail"></small></div>
       <button type="button" class="theme-toggle js-theme-toggle" aria-label="Ativar tema escuro" title="Alternar tema"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
-      <button type="button" class="hub-icon-btn" id="hubLogout" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+      <button type="button" class="hub-icon-btn hidden" id="hubLogout" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
     </div>
   </header>
   <main class="hub-main">
@@ -76,11 +62,10 @@
       <button class="nav-item" data-page="rotina-notas"><span>✎</span> Anotações</button>
     </nav>
     <button type="button" class="install-btn" id="installApp" hidden>Instalar aplicativo</button>
-    <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Conta conectada</b><small id="userEmail"></small></div><button class="logout-btn" id="logoutBtn" title="Sair">Sair</button></div>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Modo offline</b><small id="userEmail"></small></div><button class="logout-btn hidden" id="logoutBtn" title="Sair">Sair</button></div>
   </aside>
     <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
   <main class="main-area">
-    <div class="offline-banner" id="offlineBanner" role="status" hidden>Sem conexão. Lançamentos e login só funcionam com internet.</div>
     <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button><div class="breadcrumb"><em class="crumb-mod" id="crumbMod">Orçamento de Bebidas</em> <span>/</span> <b id="crumb">Dashboard</b></div><div class="top-actions"><span class="today" id="today"></span><button type="button" class="theme-toggle js-theme-toggle" aria-label="Ativar tema escuro" title="Alternar tema"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><button class="btn btn-primary" id="quickAdd">＋ Novo lançamento</button></div></header>
     <section class="page" id="page-dashboard">
       <div class="page-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1>Dashboard</h1><p class="subheading">Acompanhe seu orçamento e os compromissos de bebidas.</p></div><div class="heading-actions"><label class="select-label">Ano <select id="yearFilter"><option>2026</option><option>2027</option><option>2028</option></select></label></div></div>
@@ -94,6 +79,7 @@
         <article class="panel chart-panel"><div class="panel-heading"><div><h2>Orçamento x comprometido</h2><p>Visão por trimestre do ano selecionado</p></div><span class="pill">4 trimestres</span></div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></article>
         <article class="panel chart-panel"><div class="panel-heading"><div><h2>Gastos por categoria</h2><p>Distribuição dos lançamentos</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="categoryChart"></canvas></div><div id="categoryLegend" class="category-legend"></div></article>
       </div>
+      <article class="panel chart-panel juice-ice-panel"><div class="panel-heading"><div><h2>Suco de laranja e Gelo</h2><p>Gasto mensal dos dois itens no ano selecionado</p></div><div class="ji-totals" id="juiceIceTotals"></div></div><div class="chart-wrap"><canvas id="juiceIceChart"></canvas></div></article>
       <article class="panel table-panel"><div class="panel-heading"><div><h2>Próximos vencimentos</h2><p>Contas com vencimento mais próximo</p></div><button class="btn btn-light" data-goto="lancamentos">Ver lançamentos →</button></div><div class="table-scroll"><table><thead><tr><th>Fornecedor</th><th>Nota fiscal</th><th>Categoria</th><th>Vencimento</th><th>Valor</th><th>Status</th></tr></thead><tbody id="upcomingBody"></tbody></table></div></article>
     </section>
     <section class="page hidden" id="page-lancamentos">
@@ -115,7 +101,7 @@
     <section class="page hidden" id="page-relatorios">
       <div class="page-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h1>Relatórios</h1><p class="subheading">Consulte os totais e exporte relatórios em PDF.</p></div><label class="select-label">Ano <select id="reportYear"><option>2026</option><option>2027</option><option>2028</option></select></label></div>
       <div class="report-actions"><article class="panel report-card"><div class="report-symbol">▤</div><h2>Relatório de lançamentos</h2><p>PDF profissional com resumo do ano, orçamento mensal e a lista de lançamentos agrupada por mês, com subtotais.</p><button class="btn btn-primary" id="reportEntries">Exportar PDF</button></article><article class="panel report-card"><div class="report-symbol">◫</div><h2>Resumo por categoria</h2><p>PDF com resumo do ano, quadro mensal por categoria e gráfico de evolução dos gastos.</p><button class="btn btn-primary" id="reportCategories">Exportar PDF</button></article><article class="panel report-card"><div class="report-symbol">⇧</div><h2>Cópia de segurança</h2><p>Exporte seus dados ou restaure uma cópia salva anteriormente.</p><button class="btn btn-primary" id="backupExport">Baixar backup</button><label class="btn btn-light file-label">Restaurar backup<input type="file" id="backupImport" accept="application/json"></label></article></div>
-      <article class="panel warning-panel"><strong>Importante sobre os dados</strong><p>Seus registros ficam salvos online na sua conta e podem ser acessados de qualquer aparelho com o mesmo login.</p></article>
+      <article class="panel warning-panel"><strong>Importante sobre os dados</strong><p>Nesta versão de teste offline os registros ficam salvos somente neste navegador, neste aparelho. Use “Baixar backup” para guardar uma cópia e “Restaurar backup” para recuperar os dados.</p></article>
     </section>
     <section class="page hidden" id="page-malote">
       <div class="page-heading"><div><p class="eyebrow">CONTROLE DE NOTAS</p><h1>Malote NF</h1><p class="subheading">Agrupe as notas fiscais por semana do mês e lance várias notas no mesmo malote.</p></div><button class="btn btn-primary" id="mlNew">＋ Novo malote</button></div>
@@ -211,7 +197,7 @@
 <script src="nota-recusa.js?v=2"></script>
 <script src="rotina.js?v=1"></script>
 <script src="logo-pdf.js?v=1"></script>
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 <script src="modulos.js?v=5"></script>
 <script src="pwa.js?v=2"></script>
 <script>

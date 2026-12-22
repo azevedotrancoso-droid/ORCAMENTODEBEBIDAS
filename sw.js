@@ -1,19 +1,16 @@
 /* Service worker — Orçamento de Bebidas
  * Para publicar uma versão nova do app, aumente o número em CACHE_NAME (v2 -> v3). */
 const CACHE_PREFIX = 'orcamento-bebidas-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v23';
+const CACHE_NAME = CACHE_PREFIX + 'v24';
 
 const APP_SHELL = [
   './', './index.html', './style.css', './tema.js', './datepicker.js', './script.js', './malote.js', './nota-recusa.js', './rotina.js', './modulos.js', './logo-pdf.js', './logo-ilha.png',
-  './exportar-excel.js', './exportar-pdf.js', './pwa.js',
+  './local-db.js', './chart.umd.js', './exportar-excel.js', './exportar-pdf.js', './pwa.js',
   './manifest.webmanifest', './offline.html',
   './favicon.svg', './favicon-32.png', './apple-touch-icon.png',
   './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './icon-monochrome-512.png'
 ];
-const CDN_ASSETS = [
-  'https://cdn.jsdelivr.net/npm/chart.js',
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'
-];
+const CDN_ASSETS = [];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 const storable = r => r && (r.ok || r.type === 'opaque');
