@@ -533,5 +533,29 @@ button,.nav-item,.brand,.hub-card,.breadcrumb,.metric-card,.hub-top{-webkit-user
 
 .ml-note-row.is-hit td{background:var(--accent-soft)}
 
-/* Gráfico único: Suco de laranja e Gelo */
-.juice-ice-panel{margin-bottom:20px}.juice-ice-panel .panel-heading{flex-wrap:wrap}.ji-totals{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}.ji-total{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.ji-total b{color:var(--text-strong);font:800 12px Manrope}
+/* Módulo Gelo e Suco de Laranja */
+.gs-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+@media(max-width:900px){.gs-grid2{grid-template-columns:1fr}}
+.gs-notice{border:1px solid var(--line-strong);background:var(--surface);color:var(--text-2);border-radius:12px;padding:13px 16px;margin-bottom:18px;font-size:13px;line-height:1.5}
+.gs-notice.gs-notice-err{border-color:#e46e80;background:rgba(228,110,128,.09)}
+.gs-notice b{color:var(--text-strong)}
+.gs-link{border:0;background:none;padding:0;color:var(--accent-fg);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.gs-tag{display:inline-block;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700}
+.gs-tag.suco{background:rgba(242,106,27,.14);color:#c4500e}.gs-tag.gelo{background:rgba(95,184,230,.18);color:#1f7fb0}
+[data-theme="dark"] .gs-tag.suco{color:#ff9a5c}[data-theme="dark"] .gs-tag.gelo{color:#8fd3ee}
+.gs-obs{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+#gsSummaryFoot td{font-weight:800;color:var(--text-strong);border-top:2px solid var(--line-strong)}
+.gs-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+@media(max-width:900px){.gs-config-grid{grid-template-columns:1fr}}
+.gs-cfg-card{display:flex;flex-direction:column;gap:14px}
+.gs-cfg-top{display:flex;align-items:center;gap:12px}
+.gs-cfg-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.gs-cfg-ico.suco{background:rgba(242,106,27,.14)}.gs-cfg-ico.gelo{background:rgba(95,184,230,.18)}
+.gs-cfg-top h2{margin:0;font-size:17px}
+.gs-fixed{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:var(--accent-fg);background:var(--accent-soft);border-radius:20px;padding:4px 9px}
+.gs-cfg-card label{display:grid;gap:7px;font-size:13px;font-weight:600}
+.gs-calc{font-size:13px;color:var(--muted)}.gs-calc b{color:var(--text-strong)}
+.gs-hint{color:var(--muted);font-size:12.5px;margin:14px 0 0;line-height:1.5}
+.gs-preview{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--text-2);font-size:13px;line-height:1.5}
+.gs-preview.warn{background:rgba(239,165,59,.16)}
+.gs-preview b{color:var(--text-strong)}
