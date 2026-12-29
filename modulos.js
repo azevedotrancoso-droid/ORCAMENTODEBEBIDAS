@@ -22,7 +22,7 @@
     administrativo: {name: 'Administrativo', sub: 'Gestão administrativa', tag: 'Documentos', home: 'malote', nav: 'admNav', label: 'MENU ADMINISTRATIVO', quickAdd: false,
       desc: 'Malote NF por semana do mês e Nota de Recusa e Devolução de mercadoria, com PDF.'},
     gelosuco: {name: 'Gelo e Suco de Laranja', sub: 'Consumo e valores', tag: 'Consumo', home: 'gs-geral', nav: 'gsNav', label: 'MENU GELO E SUCO', quickAdd: false,
-      desc: 'Lançamentos de suco de laranja (galão de 5 L) e gelo (pacote de 20 kg), com consumo e valores por mês e por ano.'},
+      desc: 'Lançamentos de suco de laranja (galão de 5 L) e gelo em cubo ou escama, com consumo e valores por mês e por ano.'},
     rotina: {name: 'Rotina', sub: 'Planejamento pessoal', tag: 'Produtividade', home: 'rotina-geral', nav: 'rotNav', label: 'MENU ROTINA', quickAdd: false,
       desc: 'Visão geral do seu dia, demandas do dia, da semana e do mês, calendário e anotações.'}
   };

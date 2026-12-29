@@ -545,8 +545,8 @@ button,.nav-item,.brand,.hub-card,.breadcrumb,.metric-card,.hub-top{-webkit-user
 [data-theme="dark"] .gs-tag.suco{color:#ff9a5c}[data-theme="dark"] .gs-tag.gelo{color:#8fd3ee}
 .gs-obs{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
 #gsSummaryFoot td{font-weight:800;color:var(--text-strong);border-top:2px solid var(--line-strong)}
-.gs-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
-@media(max-width:900px){.gs-config-grid{grid-template-columns:1fr}}
+.gs-config-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+@media(max-width:1100px){.gs-config-grid{grid-template-columns:1fr}}
 .gs-cfg-card{display:flex;flex-direction:column;gap:14px}
 .gs-cfg-top{display:flex;align-items:center;gap:12px}
 .gs-cfg-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
@@ -559,3 +559,5 @@ button,.nav-item,.brand,.hub-card,.breadcrumb,.metric-card,.hub-top{-webkit-user
 .gs-preview{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);color:var(--text-2);font-size:13px;line-height:1.5}
 .gs-preview.warn{background:rgba(239,165,59,.16)}
 .gs-preview b{color:var(--text-strong)}
+.gs-cfg-card{padding:20px}
+.gs-cfg-card input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--text-strong);font:inherit}

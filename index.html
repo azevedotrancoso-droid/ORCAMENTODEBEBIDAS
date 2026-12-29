@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -179,7 +179,7 @@
     <section class="page hidden" id="page-rotina-calendario"></section>
     <section class="page hidden" id="page-rotina-notas"></section>
     <section class="page hidden" id="page-gs-geral">
-      <div class="page-heading"><div><p class="eyebrow">CONSUMO E VALORES</p><h1>Gelo e Suco de Laranja</h1><p class="subheading">Consumo e gasto mensal e anual de suco de laranja (galão de 5 L) e de gelo (pacote de 20 kg).</p></div><div class="heading-actions"><label class="select-label">Ano <select id="gsYear"></select></label> <button class="btn btn-primary" data-gs-new>＋ Novo lançamento</button></div></div>
+      <div class="page-heading"><div><p class="eyebrow">CONSUMO E VALORES</p><h1>Gelo e Suco de Laranja</h1><p class="subheading">Consumo e gasto mensal e anual de suco de laranja (galão de 5 L) e de gelo em cubo e em escama.</p></div><div class="heading-actions"><label class="select-label">Ano <select id="gsYear"></select></label> <button class="btn btn-primary" data-gs-new>＋ Novo lançamento</button></div></div>
       <div class="gs-notice hidden" data-gs-notice="all"></div>
       <div class="metric-grid">
         <article class="metric-card"><div class="metric-top"><span>Gasto no ano</span><span class="metric-icon blue">▣</span></div><strong id="gsMTotal">R$ 0,00</strong><small id="gsMTotalNote"></small></article>
@@ -193,29 +193,34 @@
       </div>
       <div class="gs-grid2">
         <article class="panel chart-panel"><div class="panel-heading"><div><h2>Consumo de suco de laranja</h2><p>Litros por mês (galão de 5 L)</p></div></div><div class="chart-wrap"><canvas id="gsChartSuco"></canvas></div></article>
-        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Consumo de gelo</h2><p>Quilos por mês (pacote de 20 kg)</p></div></div><div class="chart-wrap"><canvas id="gsChartGelo"></canvas></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Consumo de gelo</h2><p>Quilos por mês, separados em cubo e escama</p></div></div><div class="chart-wrap"><canvas id="gsChartGelo"></canvas></div></article>
       </div>
-      <article class="panel table-panel"><div class="panel-heading"><div><h2>Resumo mensal</h2><p>Consumo e valores mês a mês</p></div></div><div class="table-scroll"><table><thead><tr><th>Mês</th><th>Galões</th><th>Litros</th><th>Pacotes</th><th>Kg</th><th>Suco (R$)</th><th>Gelo (R$)</th><th>Total (R$)</th></tr></thead><tbody id="gsSummaryBody"></tbody><tfoot id="gsSummaryFoot"></tfoot></table></div></article>
+      <article class="panel table-panel"><div class="panel-heading"><div><h2>Resumo mensal</h2><p>Consumo e valores mês a mês</p></div></div><div class="table-scroll"><table><thead><tr><th>Mês</th><th>Galões</th><th>Litros</th><th>Sacos cubo</th><th>Sacos escama</th><th>Kg de gelo</th><th>Suco (R$)</th><th>Gelo (R$)</th><th>Total (R$)</th></tr></thead><tbody id="gsSummaryBody"></tbody><tfoot id="gsSummaryFoot"></tfoot></table></div></article>
     </section>
     <section class="page hidden" id="page-gs-lancamentos">
-      <div class="page-heading"><div><p class="eyebrow">REGISTROS</p><h1>Lançamentos</h1><p class="subheading">Lance os galões de suco de laranja e os pacotes de gelo.</p></div><button class="btn btn-primary" data-gs-new>＋ Novo lançamento</button></div>
+      <div class="page-heading"><div><p class="eyebrow">REGISTROS</p><h1>Lançamentos</h1><p class="subheading">Lance os galões de suco de laranja e os sacos de gelo em cubo ou em escama.</p></div><button class="btn btn-primary" data-gs-new>＋ Novo lançamento</button></div>
       <div class="gs-notice hidden" data-gs-notice="all"></div>
-      <div class="toolbar panel"><label class="select-label">Ano <select id="gsYearL"></select></label><select id="gsFMonth"></select><select id="gsFProd"><option value="all">Suco de laranja e gelo</option><option value="SUCO">Só suco de laranja</option><option value="GELO">Só gelo</option></select></div>
+      <div class="toolbar panel"><label class="select-label">Ano <select id="gsYearL"></select></label><select id="gsFMonth"></select><select id="gsFProd"><option value="all">Suco de laranja e gelo</option><option value="SUCO">Só suco de laranja</option><option value="GELO">Só gelo (cubo e escama)</option><option value="CUBO">Só gelo em cubo</option><option value="ESCAMA">Só gelo em escama</option></select></div>
       <article class="panel table-panel"><div class="panel-heading"><div><h2>Todos os lançamentos</h2><p id="gsCount">0 registros</p></div></div><div class="table-scroll"><table><thead><tr><th>Data</th><th>Produto</th><th>Quantidade</th><th>Consumo</th><th>Valor unit.</th><th>Total</th><th>Observação</th><th></th></tr></thead><tbody id="gsBody"></tbody></table></div></article>
     </section>
     <section class="page hidden" id="page-gs-config">
-      <div class="page-heading"><div><p class="eyebrow">CONFIGURAÇÕES</p><h1>Valores e medidas</h1><p class="subheading">Defina quanto custa o galão de suco de laranja e o pacote de gelo.</p></div></div>
+      <div class="page-heading"><div><p class="eyebrow">CONFIGURAÇÕES</p><h1>Valores e medidas</h1><p class="subheading">Defina quanto custa o galão de suco de laranja e quanto pesa e custa cada saco de gelo.</p></div></div>
       <div class="gs-notice hidden" data-gs-notice="err"></div>
       <div class="gs-config-grid">
         <article class="panel gs-cfg-card"><div class="gs-cfg-top"><span class="gs-cfg-ico suco">◍</span><div><h2>Suco de laranja</h2><span class="gs-fixed">Galão fixo de 5 litros</span></div></div>
           <label>Valor do galão (R$)<input type="number" id="gsCfgGalao" min="0" step="0.01" placeholder="0,00"></label>
           <div class="gs-calc">Valor por litro: <b id="gsCfgLitro">R$ 0,00</b></div></article>
-        <article class="panel gs-cfg-card"><div class="gs-cfg-top"><span class="gs-cfg-ico gelo">❄</span><div><h2>Gelo</h2><span class="gs-fixed">Pacote fixo de 20 kg</span></div></div>
-          <label>Valor do pacote (R$)<input type="number" id="gsCfgPacote" min="0" step="0.01" placeholder="0,00"></label>
-          <div class="gs-calc">Valor por quilo: <b id="gsCfgKg">R$ 0,00</b></div></article>
+        <article class="panel gs-cfg-card"><div class="gs-cfg-top"><span class="gs-cfg-ico gelo">❄</span><div><h2>Gelo em cubo</h2><span class="gs-fixed">Saco configurável</span></div></div>
+          <label>Peso do saco (kg)<input type="number" id="gsCfgPesoCubo" min="0.01" step="0.01" placeholder="20"></label>
+          <label>Valor do saco (R$)<input type="number" id="gsCfgCubo" min="0" step="0.01" placeholder="0,00"></label>
+          <div class="gs-calc">Valor por quilo: <b id="gsCfgKgCubo">R$ 0,00</b></div></article>
+        <article class="panel gs-cfg-card"><div class="gs-cfg-top"><span class="gs-cfg-ico gelo">❄</span><div><h2>Gelo em escama</h2><span class="gs-fixed">Saco configurável</span></div></div>
+          <label>Peso do saco (kg)<input type="number" id="gsCfgPesoEscama" min="0.01" step="0.01" placeholder="20"></label>
+          <label>Valor do saco (R$)<input type="number" id="gsCfgEscama" min="0" step="0.01" placeholder="0,00"></label>
+          <div class="gs-calc">Valor por quilo: <b id="gsCfgKgEscama">R$ 0,00</b></div></article>
       </div>
-      <button class="btn btn-primary" id="gsCfgSave">Salvar valores</button>
-      <p class="gs-hint">Os novos valores valem para os próximos lançamentos. Os lançamentos já feitos mantêm o valor da época em que foram cadastrados.</p>
+      <button class="btn btn-primary" id="gsCfgSave">Salvar configurações</button>
+      <p class="gs-hint">Os novos valores e pesos valem para os próximos lançamentos. Os lançamentos já feitos mantêm o valor e o peso da época em que foram cadastrados.</p>
     </section>
   </main>
 </div>
@@ -246,7 +251,7 @@
   <label class="rot-foco"><input type="checkbox" id="rotNPin"> Fixar no topo</label>
   <div class="modal-actions rot-modal-actions"><button type="button" class="btn btn-light rot-del hidden" id="rotNoteDel">Excluir</button><span class="rot-spacer"></span><button type="button" class="btn btn-light" id="rotNoteCancel">Cancelar</button><button type="submit" class="btn btn-primary">Salvar</button></div>
 </form></section></div>
-<div class="modal-backdrop hidden" id="gsModal"><section class="modal"><div class="modal-head"><div><p class="eyebrow">GELO E SUCO DE LARANJA</p><h2 id="gsModalTitle">Novo lançamento</h2></div><button class="close-modal" id="gsClose" aria-label="Fechar">×</button></div><form id="gsForm"><input type="hidden" id="gsId"><div class="form-grid"><label>Data<input type="date" id="gsDate" class="js-date" required></label><label>Produto<select id="gsProd"><option value="SUCO">Suco de laranja (galão de 5 L)</option><option value="GELO">Gelo (pacote de 20 kg)</option></select></label><label class="span-2"><span id="gsQtyLabel">Quantidade de galões (5 L cada)</span><input type="number" id="gsQty" min="0.5" step="0.5" placeholder="0" required></label><label class="span-2">Observação (opcional)<input id="gsNote" maxlength="160" placeholder="Ex.: evento, reposição..."></label></div><div class="gs-preview" id="gsPreview"></div><div class="modal-actions"><button type="button" class="btn btn-light" id="gsCancel">Cancelar</button><button type="submit" class="btn btn-primary">Salvar lançamento</button></div></form></section></div>
+<div class="modal-backdrop hidden" id="gsModal"><section class="modal"><div class="modal-head"><div><p class="eyebrow">GELO E SUCO DE LARANJA</p><h2 id="gsModalTitle">Novo lançamento</h2></div><button class="close-modal" id="gsClose" aria-label="Fechar">×</button></div><form id="gsForm"><input type="hidden" id="gsId"><div class="form-grid"><label>Data<input type="date" id="gsDate" class="js-date" required></label><label>Produto<select id="gsProd"><option value="SUCO">Suco de laranja (galão de 5 L)</option><option value="CUBO">Gelo em cubo</option><option value="ESCAMA">Gelo em escama</option><option value="GELO" hidden disabled>Gelo (sem tipo)</option></select></label><label class="span-2"><span id="gsQtyLabel">Quantidade de galões (5 L cada)</span><input type="number" id="gsQty" min="0.5" step="0.5" placeholder="0" required></label><label class="span-2">Observação (opcional)<input id="gsNote" maxlength="160" placeholder="Ex.: evento, reposição..."></label></div><div class="gs-preview" id="gsPreview"></div><div class="modal-actions"><button type="button" class="btn btn-light" id="gsCancel">Cancelar</button><button type="submit" class="btn btn-primary">Salvar lançamento</button></div></form></section></div>
 <div class="toast" id="toast"></div>
 <script src="exportar-excel.js?v=6"></script>
 <script src="exportar-pdf.js?v=2"></script>
@@ -255,7 +260,7 @@
 <script src="malote.js?v=7"></script>
 <script src="nota-recusa.js?v=2"></script>
 <script src="rotina.js?v=1"></script>
-<script src="gelosuco.js?v=1"></script>
+<script src="gelosuco.js?v=2"></script>
 <script src="logo-pdf.js?v=1"></script>
 <script src="script.js?v=22"></script>
 <script src="modulos.js?v=6"></script>
