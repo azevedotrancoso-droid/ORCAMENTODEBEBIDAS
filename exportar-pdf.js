@@ -237,7 +237,7 @@ function build(opt) {
     const kpis = [
       {l: 'ORÇAMENTO ANUAL', v: money(sum.annual), n: 'Teto fixo (base mensal × 12)', c: C.blue},
       {l: 'GASTO NO ANO', v: money(sum.spent), n: entries.length + ' lançamento(s) no ano', c: C.purple},
-      {l: 'SALDO DISPONÍVEL', v: money(sum.balance), n: 'Orçamento anual menos o gasto', c: C.green, neg: sum.balance < 0},
+      {l: 'SALDO DISPONÍVEL', v: money(sum.balance), n: 'Teto anual menos gastos e meses sem lançamento', c: C.green, neg: sum.balance < 0},
       {l: 'EM ABERTO', v: money(sum.open), n: openCount + ' conta(s) pendente(s)', c: C.orange}
     ];
     const gap = 14, kw = (CW - gap * 3) / 4;
